@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-5">
+
+    <div class="glass p-4 p-md-5">
+      <div class="text-center mb-4">
+        <div class="display-5 text-info">
+          <i class="bi bi-person-plus-fill"></i>
+        </div>
+        <h2 class="fw-bold brand-gradient">Create Account</h2>
+        <p class="text-secondary">Register as a doctor and start documenting smarter.</p>
+      </div>
+
+      <form method="post" class="vstack gap-3">
+        {% csrf_token %}
+
+        <div>
+          <label class="form-label">Username</label>
+          {{ form.username }}
+        </div>
+
+        <div>
+          <label class="form-label">Email</label>
+          {{ form.email }}
+        </div>
+
+        <div>
+          <label class="form-label">Password</label>
+          {{ form.password1 }}
+        </div>
+
+        <div>
+          <label class="form-label">Confirm Password</label>
+          {{ form.password2 }}
+        </div>
+
+        {% if form.errors %}
+          <div class="alert alert-danger rounded-4">
+            {{ form.errors }}
+          </div>
+        {% endif %}
+
+        <button class="btn btn-glow w-100 py-2 mt-2">
+          <i class="bi bi-stars"></i> Register & Login
+        </button>
+      </form>
+
+      <p class="text-center mt-4 mb-0 text-secondary">
+        Already have an account?
+        <a href="{% url 'login' %}" class="text-info fw-semibold">Login</a>
+      </p>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+
+    <div class="glass p-4 p-md-5">
+      <div class="mb-4">
+        <h1 class="fw-bold brand-gradient">
+          <i class="bi bi-cloud-upload-fill"></i> Upload Audio
+        </h1>
+        <p class="text-secondary">Upload patient audio and generate a structured clinical note.</p>
+      </div>
+
+      <form method="post" enctype="multipart/form-data" class="vstack gap-4">
+        {% csrf_token %}
+
+        <div>
+          <label class="form-label">Patient Name</label>
+          {{ form.patient_name }}
+        </div>
+
+        <div>
+          <label class="form-label">Audio File</label>
+          {{ form.audio_file }}
+          <small class="text-secondary">Supported: WAV, MP3, M4A depending on FFmpeg setup.</small>
+        </div>
+
+        <div>
+          <label class="form-label">Source Type</label>
+          {{ form.source_type }}
+        </div>
+
+        <div>
+          <label class="form-label">Language</label>
+          {{ form.language }}
+        </div>
+
+        <button class="btn btn-glow py-3">
+          <i class="bi bi-magic"></i> Upload & Transcribe
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

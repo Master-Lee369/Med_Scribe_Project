@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+
+    <div class="glass p-4 p-md-5">
+      <h1 class="fw-bold brand-gradient mb-2">
+        <i class="bi bi-plus-circle"></i> Add Medical Term
+      </h1>
+      <p class="text-secondary mb-4">Add custom vocabulary for better transcription cleanup.</p>
+
+      <form method="post" class="vstack gap-4">
+        {% csrf_token %}
+
+        <div>
+          <label class="form-label">Term</label>
+          {{ form.term }}
+        </div>
+
+        <div>
+          <label class="form-label">Replacement</label>
+          {{ form.replacement }}
+        </div>
+
+        <div>
+          <label class="form-label">Category</label>
+          {{ form.category }}
+        </div>
+
+        <button class="btn btn-glow py-3">
+          <i class="bi bi-save"></i> Save Vocabulary
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

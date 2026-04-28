@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between flex-wrap align-items-center mb-4 gap-3">
+  <div>
+    <h1 class="fw-bold brand-gradient">Record Detail</h1>
+    <p class="text-secondary mb-0">Patient: {{ record.patient_name }}</p>
+  </div>
+
+  <span class="badge rounded-pill bg-info text-dark px-3 py-2">
+    {{ record.status }} | {{ record.confidence_score }}%
+  </span>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="glass p-4 h-100">
+      <h4 class="fw-bold mb-3">
+        <i class="bi bi-file-text text-info"></i> Cleaned Transcript
+      </h4>
+      <p class="text-light lh-lg">{{ record.cleaned_transcript }}</p>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="glass p-4 h-100">
+      <h4 class="fw-bold mb-3">
+        <i class="bi bi-braces text-info"></i> Structured SOAP Data
+      </h4>
+      <pre class="small">{{ structured_json }}</pre>
+    </div>
+  </div>
+</div>
+
+<div class="glass p-4 mt-4">
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'edit_record' record.pk %}" class="btn btn-warning rounded-pill px-4">
+      <i class="bi bi-pencil-square"></i> Edit
+    </a>
+
+    <a href="{% url 'approve_record' record.pk %}" class="btn btn-success rounded-pill px-4">
+      <i class="bi bi-check-circle"></i> Approve
+    </a>
+
+    <a href="{% url 'download_pdf' record.pk %}" class="btn btn-danger rounded-pill px-4">
+      <i class="bi bi-file-earmark-pdf"></i> PDF
+    </a>
+
+    <a href="{% url 'download_docx' record.pk %}" class="btn btn-primary rounded-pill px-4">
+      <i class="bi bi-file-earmark-word"></i> DOCX
+    </a>
+
+    <a href="{% url 'dashboard' %}" class="btn btn-outline-light rounded-pill px-4">
+      Back
+    </a>
+  </div>
+</div>
+
+{% endblock %}

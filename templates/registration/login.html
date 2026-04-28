@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.login-card {
+    max-width: 480px;
+    margin: auto;
+}
+
+.login-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0dcaf0, #198754);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 32px;
+    box-shadow: 0 12px 30px rgba(13, 202, 240, 0.35);
+}
+
+.input-group-custom {
+    position: relative;
+}
+
+.input-group-custom input {
+    width: 100%;
+    padding: 15px 18px 15px 54px;
+    border: 1px solid rgba(13, 202, 240, 0.25);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.input-group-custom input::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.input-group-custom input:focus {
+    border-color: #0dcaf0;
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: 0 0 0 4px rgba(13, 202, 240, 0.15);
+}
+
+.input-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.input-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: #0dcaf0;
+}
+
+.login-btn {
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0dcaf0, #198754);
+    color: white;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    transition: 0.3s ease;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(13, 202, 240, 0.3);
+}
+</style>
+
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+
+    <div class="glass login-card p-4 p-md-5">
+      <div class="text-center mb-4">
+
+        <div class="login-icon">
+          <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+        <h2 class="fw-bold brand-gradient">Welcome Back</h2>
+        <p class="text-secondary mb-0">
+          Login to your Medscribe AI dashboard.
+        </p>
+      </div>
+
+      <form method="post" class="vstack gap-3">
+        {% csrf_token %}
+
+        <div class="input-group-custom">
+          <span class="input-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+            </svg>
+          </span>
+          <input type="text" name="username" placeholder="Enter username" required>
+        </div>
+
+        <div class="input-group-custom">
+          <span class="input-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 9V7c0-2.8-2.2-5-5-5S7 4.2 7 7v2H5v13h14V9h-2zm-8 0V7c0-1.7 1.3-3 3-3s3 1.3 3 3v2H9zm4 8.7V19h-2v-1.3c-.6-.3-1-1-1-1.7 0-1.1.9-2 2-2s2 .9 2 2c0 .7-.4 1.4-1 1.7z"/>
+            </svg>
+          </span>
+          <input type="password" name="password" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="btn login-btn w-100 py-3 mt-2">
+          <i class="bi bi-box-arrow-in-right"></i> Login
+        </button>
+      </form>
+
+      <p class="text-center mt-4 mb-0 text-secondary">
+        New user?
+        <a href="{% url 'register' %}" class="text-info fw-semibold text-decoration-none">
+          Create account
+        </a>
+      </p>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

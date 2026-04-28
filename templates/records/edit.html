@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+
+    <div class="glass p-4 p-md-5">
+      <h1 class="fw-bold brand-gradient mb-2">
+        <i class="bi bi-pencil-square"></i> Edit Transcript
+      </h1>
+      <p class="text-secondary mb-4">Review, correct, and approve the clinical documentation.</p>
+
+      <form method="post" class="vstack gap-4">
+        {% csrf_token %}
+
+        <div>
+          <label class="form-label">Cleaned Transcript</label>
+          {{ form.cleaned_transcript }}
+        </div>
+
+        <div class="form-check">
+          {{ form.approved }}
+          <label class="form-check-label">Mark as approved</label>
+        </div>
+
+        <button class="btn btn-glow py-3">
+          <i class="bi bi-save"></i> Save Changes
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

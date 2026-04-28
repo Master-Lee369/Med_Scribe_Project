@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medscribe AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(13, 202, 240, 0.22), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(13, 110, 253, 0.25), transparent 35%),
+        #020617;
+      color: #e5e7eb;
+    }
+
+    .glass {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+      border-radius: 22px;
+    }
+
+    .navbar {
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .brand-gradient {
+      background: linear-gradient(90deg, #22d3ee, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+
+    .form-control, .form-select, textarea {
+      background-color: rgba(255,255,255,.06) !important;
+      border: 1px solid rgba(255,255,255,.16) !important;
+      color: #fff !important;
+      border-radius: 12px !important;
+      padding: 11px 14px !important;
+    }
+
+    .form-control:focus, textarea:focus {
+      box-shadow: 0 0 0 .25rem rgba(34, 211, 238, .18) !important;
+      border-color: #22d3ee !important;
+    }
+
+    .form-control::file-selector-button {
+      background: #0dcaf0;
+      border: none;
+      border-radius: 8px;
+      color: #00111a;
+      font-weight: 700;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .btn-glow {
+      background: linear-gradient(90deg, #06b6d4, #2563eb);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, .32);
+      transition: .2s;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      color: white;
+      box-shadow: 0 14px 36px rgba(6, 182, 212, .35);
+    }
+
+    .soft-card {
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      transition: .2s;
+    }
+
+    .soft-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34,211,238,.55);
+    }
+
+    pre {
+      background: #020617;
+      color: #67e8f9;
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container py-2">
+    <a class="navbar-brand brand-gradient fs-4" href="{% url 'dashboard' %}">
+      <i class="bi bi-cpu-fill"></i> Medscribe AI
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        {% if user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'dashboard' %}">
+              <i class="bi bi-grid"></i> Dashboard
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'upload_record' %}">
+              <i class="bi bi-cloud-upload"></i> Upload
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'vocabulary_list' %}">
+              <i class="bi bi-journal-medical"></i> Vocabulary
+            </a>
+          </li>
+
+          <li class="nav-item ms-lg-3 text-info">
+            <i class="bi bi-person-circle"></i> {{ user.username }}
+          </li>
+
+          <li class="nav-item">
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                Logout
+              </button>
+            </form>
+          </li>
+        {% else %}
+          <li class="nav-item">
+            <a class="btn btn-outline-info rounded-pill px-4" href="{% url 'login' %}">Login</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="btn btn-glow rounded-pill px-4" href="{% url 'register' %}">Register</a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-5">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-info alert-dismissible fade show rounded-4">
+        {{ message }}
+        <button class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
